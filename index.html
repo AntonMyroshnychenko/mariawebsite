@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
+    <!-- =========================================================================
+         ПАМЯТКА ПО БЫСТРОЙ НАСТРОЙКЕ САЙТА (ЧТО МОЖНО ЗАМЕНИТЬ ПРИ НЕОБХОДИМОСТИ):
+         1. Портретное фото:
+            Загрузите файл портрета в репозиторий на GitHub рядом с index.html под именем photo.jpg
+            (или найдите в коде атрибут src="photo.jpg" и впишите нужное имя файла / прямую ссылку).
+         2. Ссылки на Telegram и Instagram:
+            Сейчас везде установлены ссылки:
+            - Telegram:  https://t.me/maria_sopilniak  (и ник @maria_sopilniak для копирования)
+            - Instagram: https://instagram.com/maria_sopilniak
+            При изменении логина достаточно заменить его в этих ссылках в блоках Hero, Контакты и Подвал.
+         3. Сканы дипломов:
+            В разделе «Образование и квалификация» в вызовах openDiplomaModal(...) можно заменить
+            ссылки placehold.co на реальные файлы дипломов (например, diploma-1.jpg), загруженные на GitHub.
+         ========================================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мария Соколова — Психолог | Индивидуальные консультации и группы</title>
-    <meta name="description" content="Бережная психологическая поддержка онлайн. Индивидуальные консультации и терапевтические группы. Помощь при тревоге, выгорании, сложностях в отношениях и поиске опоры.">
+    <title>Мария Сопильняк — Психолог | Онлайн-консультации и терапевтические группы</title>
+    <meta name="description" content="Мария Сопильняк — психолог. Бережные индивидуальные онлайн-консультации и терапевтические группы. Помощь при тревоге, выгорании, сложностях в отношениях и поиске опоры.">
     
-    <!-- Подключение шрифтов Google Fonts с поддержкой кириллицы -->
+    <!-- Подключение шрифтов Google Fonts: Cormorant Garamond для заголовков и Inter для основного текста -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,16 +33,16 @@
                 extend: {
                     colors: {
                         milk: '#FAF8F5',
-                        sand: '#F2EFE9',
-                        sandDark: '#E6E1D6',
-                        sage: '#3D5A4C',
-                        sageHover: '#2C4338',
-                        sageLight: '#E8EFEA',
-                        graphite: '#242422',
-                        muted: '#5C5B57',
+                        sand: '#F3EFEA',
+                        sandDark: '#E5DFD6',
+                        sage: '#2E4A3E',
+                        sageHover: '#233A30',
+                        sageLight: '#E6EDE9',
+                        graphite: '#1E2421',
+                        muted: '#5C6660',
                     },
                     fontFamily: {
-                        serif: ['Lora', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
                         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     }
                 }
@@ -39,34 +53,34 @@
 <body class="bg-milk text-graphite font-sans antialiased selection:bg-sageLight selection:text-sage overflow-x-hidden">
 
     <!-- ==================== ШАПКА (HEADER) ==================== -->
-    <header class="sticky top-0 z-40 bg-milk/90 backdrop-blur-md border-b border-sandDark/60">
+    <header class="sticky top-0 z-40 bg-milk/90 backdrop-blur-md border-b border-sandDark/70">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Имя специалиста / Логотип -->
+                <!-- Слева: Имя и специализация -->
                 <a href="#" class="flex flex-col group">
-                    <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-graphite group-hover:text-sage transition-colors">
-                        Мария Соколова
+                    <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-graphite group-hover:text-sage transition-colors leading-none">
+                        Мария Сопильняк
                     </span>
-                    <span class="text-xs text-muted tracking-wide">психолог • онлайн</span>
+                    <span class="text-xs text-muted tracking-wide mt-1">Психолог • онлайн</span>
                 </a>
 
-                <!-- Навигация для десктопа -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-muted">
+                <!-- По центру: Навигация для десктопа -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-muted">
                     <a href="#about" class="hover:text-sage transition-colors py-2">О подходе</a>
                     <a href="#requests" class="hover:text-sage transition-colors py-2">Запросы</a>
                     <a href="#education" class="hover:text-sage transition-colors py-2">Образование</a>
                     <a href="#pricing" class="hover:text-sage transition-colors py-2">Формат и цены</a>
                     <a href="#faq" class="hover:text-sage transition-colors py-2">Вопросы</a>
+                    <a href="#contacts" class="hover:text-sage transition-colors py-2">Контакты</a>
                 </nav>
 
-                <!-- Кнопка записи + кнопка мобильного меню -->
+                <!-- Справа: Кнопка записи + бургер-меню для мобильных устройств -->
                 <div class="flex items-center gap-3">
                     <a href="#contacts" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-all shadow-sm hover:shadow">
                         Записаться
                     </a>
                     
-                    <!-- Кнопка открытия мобильного меню -->
-                    <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="md:hidden p-3 rounded-xl text-graphite hover:bg-sand transition-colors">
+                    <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="lg:hidden p-3 rounded-xl text-graphite hover:bg-sand transition-colors">
                         <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -79,13 +93,14 @@
         </div>
 
         <!-- Выпадающее мобильное меню -->
-        <div id="mobile-menu" class="hidden md:hidden bg-milk border-b border-sandDark px-4 pt-2 pb-6 space-y-2 shadow-lg">
+        <div id="mobile-menu" class="hidden lg:hidden bg-milk border-b border-sandDark px-4 pt-2 pb-6 space-y-1.5 shadow-lg">
             <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-sand transition-colors">О подходе</a>
             <a href="#requests" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-sand transition-colors">Запросы</a>
             <a href="#education" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-sand transition-colors">Образование</a>
             <a href="#pricing" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-sand transition-colors">Формат и цены</a>
             <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-sand transition-colors">Вопросы</a>
-            <div class="pt-2">
+            <a href="#contacts" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-sand transition-colors">Контакты</a>
+            <div class="pt-3">
                 <a href="#contacts" class="mobile-nav-link block w-full text-center px-5 py-3.5 text-base font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-colors">
                     Записаться на консультацию
                 </a>
@@ -99,65 +114,75 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     
-                    <!-- Левая колонка: текст и кнопки -->
-                    <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+                    <!-- Левая колонка: текст и кнопки связи -->
+                    <div class="lg:col-span-7 space-y-6 sm:space-y-7">
                         <!-- Бейдж -->
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand border border-sandDark/70 text-xs sm:text-sm font-medium text-sage">
-                            <span class="w-2 h-2 rounded-full bg-sage"></span>
-                            Индивидуальные консультации и терапевтические группы • Онлайн
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand border border-sandDark/80 text-xs sm:text-sm font-medium text-sage">
+                            <span>• Индивидуальные консультации и терапевтические группы • Онлайн</span>
                         </div>
 
-                        <!-- Главный заголовок -->
-                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.2] text-graphite">
+                        <!-- Заголовок H1 -->
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.12] text-graphite tracking-tight">
                             Бережная психологическая поддержка в периоды перемен, тревоги и поиска опоры
                         </h1>
 
                         <!-- Подзаголовок -->
                         <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                            Помогаю разобраться в сложных чувствах, наладить контакт с собой и выстроить устойчивые отношения без давления и готовых советов.
+                            Помогаю разобраться в сложных чувствах, наладить контакт с собой и выстроить устойчивые отношения без давления, оценок и готовых советов.
                         </p>
 
-                        <!-- Кнопки действия -->
-                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                            <a href="https://t.me/maria_psy_example" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-all shadow-sm hover:shadow-md">
-                                <!-- Иконка Telegram -->
+                        <!-- Кнопки действий -->
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <!-- Основная зелёная кнопка Telegram -->
+                            <a href="https://t.me/maria_sopilniak" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-all shadow-sm hover:shadow-md">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
                                 </svg>
                                 Написать в Telegram
                             </a>
-                            <a href="#pricing" class="inline-flex items-center justify-center px-7 py-4 text-base font-medium text-graphite bg-sand hover:bg-sandDark/70 border border-sandDark rounded-full transition-colors">
-                                Форматы работы
+
+                            <!-- Вторая кнопка Instagram -->
+                            <a href="https://instagram.com/maria_sopilniak" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-medium text-graphite bg-sand hover:bg-sandDark/70 border border-sandDark rounded-full transition-colors">
+                                <svg class="w-5 h-5 text-sage" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                Instagram
+                            </a>
+                        </div>
+
+                        <!-- Текстовая ссылка «Форматы работы ↓» -->
+                        <div class="pt-1">
+                            <a href="#pricing" class="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sageHover transition-colors py-1">
+                                <span>Форматы работы ↓</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Правая колонка: карточка-заглушка под портретное фото -->
+                    <!-- Правая колонка: рамка под портретное фото -->
                     <div class="lg:col-span-5">
-                        <div class="relative mx-auto max-w-md lg:max-w-none">
-                            <div class="bg-sand rounded-3xl p-4 sm:p-5 border border-sandDark/80 shadow-sm">
-                                <!-- Контейнер фото с fallback-плейсхолдером -->
+                        <div class="relative mx-auto max-w-md lg:max-w-none pb-6">
+                            <div class="bg-sand rounded-3xl p-4 sm:p-5 border border-sandDark/90 shadow-sm">
+                                <!-- ===================================================================
+                                     ЗАМЕНА ПОРТРЕТНОГО ФОТО:
+                                     Чтобы поставить реальное фото, загрузите файл photo.jpg в корень
+                                     репозитория GitHub (рядом с index.html) — он подгрузится автоматически.
+                                     Пока файла photo.jpg нет, срабатывает onerror и показывается заглушка.
+                                     =================================================================== -->
                                 <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-sandDark/50">
                                     <img 
-                                        src="https://placehold.co/600x750/E6E1D6/5C5B57?text=%D0%92%D0%B0%D1%88%D0%B5+%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%BD%D0%BE%D0%B5+%D1%84%D0%BE%D1%82%D0%BE" 
-                                        onerror="this.onerror=null; this.src='https://placehold.co/600x750/E6E1D6/5C5B57?text=%D0%9C%D0%B0%D1%80%D0%B8%D1%8F+%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0';"
-                                        alt="Мария Соколова — психолог" 
+                                        src="photo.jpg" 
+                                        onerror="this.onerror=null; this.src='https://placehold.co/600x750/E5DFD6/5C6660?text=%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%BD%D0%BE%D0%B5+%D1%84%D0%BE%D1%82%D0%BE+%E2%80%A2+photo.jpg';"
+                                        alt="Мария Сопильняк — психолог" 
                                         class="w-full h-full object-cover"
                                     >
-                                    
-                                    <!-- Плашка поверх фото снизу -->
-                                    <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-milk/95 backdrop-blur-md px-4 py-3 rounded-xl border border-sandDark/60 shadow-sm">
-                                        <p class="text-xs sm:text-sm font-medium text-sage text-center">
-                                            100% конфиденциально • Бережный темп
-                                        </p>
-                                    </div>
                                 </div>
-                                
-                                <!-- Подпись под фото -->
-                                <div class="pt-4 px-1 flex items-center justify-between text-xs sm:text-sm text-muted">
-                                    <span>Мария Соколова</span>
-                                    <span>Практика с 2020 года</span>
-                                </div>
+                            </div>
+
+                            <!-- Плавающая карточка внизу поверх рамки -->
+                            <div class="absolute bottom-0 left-4 right-4 sm:left-8 sm:right-8 bg-milk/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-sandDark shadow-md">
+                                <p class="text-xs sm:text-sm font-medium text-sage text-center">
+                                    Мария Сопильняк • Бережный подход и конфиденциальность
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -166,230 +191,323 @@
             </div>
         </section>
 
-        <!-- ==================== 2. О СЕБЕ И ПОДХОДЕ ==================== -->
-        <section id="about" class="py-16 sm:py-24 bg-sand/60 border-y border-sandDark/50">
+        <!-- ==================== 2. О ПОДХОДЕ (#about) ==================== -->
+        <section id="about" class="py-16 sm:py-24 bg-sand/70 border-y border-sandDark/60">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl space-y-5">
-                    <span class="text-xs uppercase tracking-widest font-semibold text-sage">О себе и подходе</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-graphite leading-snug">
-                        Терапия как пространство, где не нужно «быть сильным» и соответствовать ожиданиям
+                <div class="max-w-3xl space-y-4">
+                    <span class="text-xs uppercase tracking-widest font-semibold text-sage">О подходе</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-graphite leading-tight">
+                        Пространство, где можно быть живым, уязвимым и услышанным
                     </h2>
                     <p class="text-base sm:text-lg text-muted leading-relaxed">
-                        Я работаю в интегративном подходе, опираясь на методы когнитивно-поведенческой терапии (КПТ), экзистенциально-гуманистической психологии и группового анализа. Для меня важно, чтобы на встречах вы чувствовали себя в безопасности: мы двигаемся с той скоростью, к которой вы готовы сейчас, исследуя ваши привычные сценарии и находя новые внутренние опоры.
+                        В основе моей работы — уважение к вашей уникальной истории и внутреннему темпу. Мы не пытаемся «починить» вас по шаблону, а бережно исследуем ваши чувства, привычные реакции и потребности, чтобы вы могли опираться на себя в любых жизненных обстоятельствах.
                     </p>
                 </div>
 
-                <!-- 3 карточки принципов -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 sm:mt-12">
+                <!-- 4 карточки ключевых принципов работы -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-10 sm:mt-12">
                     <!-- Принцип 1 -->
-                    <div class="bg-milk rounded-2xl p-6 sm:p-8 border border-sandDark/70 shadow-sm">
-                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5">
+                    <div class="bg-milk rounded-2xl p-6 sm:p-7 border border-sandDark/80 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5 shrink-0">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                             </svg>
                         </div>
-                        <h3 class="font-serif text-xl font-medium text-graphite mb-2.5">Безопасное пространство</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Без оценки, критики и навязанных советов. Всё, о чём мы говорим на сессиях, остаётся строго конфиденциальным.
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2.5 leading-snug">
+                            Безопасность и конфиденциальность
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Строгое соблюдение этического кодекса психолога. Всё, что звучит на индивидуальных встречах и в группе, остаётся строго между нами.
                         </p>
                     </div>
 
                     <!-- Принцип 2 -->
-                    <div class="bg-milk rounded-2xl p-6 sm:p-8 border border-sandDark/70 shadow-sm">
-                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5">
+                    <div class="bg-milk rounded-2xl p-6 sm:p-7 border border-sandDark/80 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5 shrink-0">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                             </svg>
                         </div>
-                        <h3 class="font-serif text-xl font-medium text-graphite mb-2.5">Научная база и этика</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Использую проверенные психологические инструменты с доказанной эффективностью и строго следую этическому кодексу психолога.
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2.5 leading-snug">
+                            Интегративный и доказательный подход
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Опора на современную научную психологию: бережную работу с эмоциями, самооценкой, глубинными убеждениями и отношениями.
                         </p>
                     </div>
 
                     <!-- Принцип 3 -->
-                    <div class="bg-milk rounded-2xl p-6 sm:p-8 border border-sandDark/70 shadow-sm">
-                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5">
+                    <div class="bg-milk rounded-2xl p-6 sm:p-7 border border-sandDark/80 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2.5 leading-snug">
+                            Уважение к вашему темпу
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Без давления, навязывания решений и оценки. Мы двигаемся ровно настолько глубоко, насколько вы готовы открываться сейчас.
+                        </p>
+                    </div>
+
+                    <!-- Принцип 4 -->
+                    <div class="bg-milk rounded-2xl p-6 sm:p-7 border border-sandDark/80 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-5 shrink-0">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                             </svg>
                         </div>
-                        <h3 class="font-serif text-xl font-medium text-graphite mb-2.5">Личная терапия и супервизия</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Регулярно прохожу личную терапию и супервизию сложных случаев, чтобы сохранять устойчивость и профессиональную ясность.
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2.5 leading-snug">
+                            Супервизия и личная терапия
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Регулярная личная терапия и работа с международными супервизорами помогают мне сохранять ясность, устойчивость и чистоту взгляда.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 3. С КАКИМИ ЗАПРОСАМИ Я РАБОТАЮ ==================== -->
+        <!-- ==================== 3. С КАКИМИ ЗАПРОСАМИ Я РАБОТАЮ (#requests) ==================== -->
         <section id="requests" class="py-16 sm:py-24">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-10 sm:mb-12">
                     <span class="text-xs uppercase tracking-widest font-semibold text-sage">Направления работы</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-graphite mt-2">
-                        С какими запросами ко мне можно обратиться
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-graphite mt-2 leading-tight">
+                        С какими запросами я работаю
                     </h2>
-                    <p class="text-base text-muted mt-3">
-                        Даже если ваш запрос пока звучит как «мне просто тяжело, но я не могу объяснить почему» — этого уже достаточно, чтобы начать разговор.
+                    <p class="text-base text-muted mt-3 leading-relaxed">
+                        Не обязательно приходить с готовой формулировкой проблемы — мы вместе поможем распутать клубок переживаний и нащупать точку опоры.
                     </p>
                 </div>
 
-                <!-- Сетка из 6 карточек запросов -->
+                <!-- Сетка из 6 карточек с иконками -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                     <!-- Карточка 1 -->
-                    <div class="bg-sand rounded-2xl p-6 border border-sandDark/60 hover:border-sage/40 transition-colors">
-                        <span class="text-xs font-medium text-sage bg-milk px-3 py-1 rounded-full border border-sandDark/60">01</span>
-                        <h3 class="font-serif text-xl font-medium text-graphite mt-4 mb-2">Тревога и выгорание</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Постоянное внутреннее напряжение, навязчивые мысли, эмоциональное истощение, потеря сил и интереса к привычным делам.
+                    <div class="bg-sand rounded-2xl p-6 sm:p-7 border border-sandDark/70 hover:border-sage/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-milk text-sage flex items-center justify-center mb-4 border border-sandDark/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2 leading-snug">
+                            Тревога, стресс и внутреннее напряжение
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Постоянное беспокойство о будущем, навязчивые мысли, трудности с расслаблением и ощущение, что вы всё время «на взводе».
                         </p>
                     </div>
 
                     <!-- Карточка 2 -->
-                    <div class="bg-sand rounded-2xl p-6 border border-sandDark/60 hover:border-sage/40 transition-colors">
-                        <span class="text-xs font-medium text-sage bg-milk px-3 py-1 rounded-full border border-sandDark/60">02</span>
-                        <h3 class="font-serif text-xl font-medium text-graphite mt-4 mb-2">Сложности в отношениях</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Повторяющиеся конфликты с партнёром или близкими, страх близости или отвержения, трудности с личными границами.
+                    <div class="bg-sand rounded-2xl p-6 sm:p-7 border border-sandDark/70 hover:border-sage/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-milk text-sage flex items-center justify-center mb-4 border border-sandDark/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2 leading-snug">
+                            Эмоциональное выгорание и потеря энергии
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Усталость, которая не проходит после отдыха, апатия, снижение интереса к работе и жизни, чувство опустошённости.
                         </p>
                     </div>
 
                     <!-- Карточка 3 -->
-                    <div class="bg-sand rounded-2xl p-6 border border-sandDark/60 hover:border-sage/40 transition-colors">
-                        <span class="text-xs font-medium text-sage bg-milk px-3 py-1 rounded-full border border-sandDark/60">03</span>
-                        <h3 class="font-serif text-xl font-medium text-graphite mt-4 mb-2">Переезд и адаптация</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Ощущение оторванности, одиночество в новой среде, стресс от смены страны, города, профессии или привычного уклада жизни.
+                    <div class="bg-sand rounded-2xl p-6 sm:p-7 border border-sandDark/70 hover:border-sage/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-milk text-sage flex items-center justify-center mb-4 border border-sandDark/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2 leading-snug">
+                            Сложности в отношениях и личные границы
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Повторяющиеся конфликты с партнёром или близкими, страх отвержения, неумение говорить «нет» и защищать своё пространство.
                         </p>
                     </div>
 
                     <!-- Карточка 4 -->
-                    <div class="bg-sand rounded-2xl p-6 border border-sandDark/60 hover:border-sage/40 transition-colors">
-                        <span class="text-xs font-medium text-sage bg-milk px-3 py-1 rounded-full border border-sandDark/60">04</span>
-                        <h3 class="font-serif text-xl font-medium text-graphite mt-4 mb-2">Самооценка и поиск опор</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Жёсткий внутренний критик, синдром самозванца, постоянные сомнения в своих решениях и зависимость от чужого одобрения.
+                    <div class="bg-sand rounded-2xl p-6 sm:p-7 border border-sandDark/70 hover:border-sage/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-milk text-sage flex items-center justify-center mb-4 border border-sandDark/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2 leading-snug">
+                            Самооценка, синдром самозванца и поиск опоры
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Жёсткая самокритика, обесценивание своих достижений, сомнения в собственной ценности и зависимость от чужого мнения.
                         </p>
                     </div>
 
                     <!-- Карточка 5 -->
-                    <div class="bg-sand rounded-2xl p-6 border border-sandDark/60 hover:border-sage/40 transition-colors">
-                        <span class="text-xs font-medium text-sage bg-milk px-3 py-1 rounded-full border border-sandDark/60">05</span>
-                        <h3 class="font-serif text-xl font-medium text-graphite mt-4 mb-2">Проживание кризисов и утрат</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Расставание, развод, потеря близкого человека или смена жизненного этапа, когда старые смыслы уже не работают.
+                    <div class="bg-sand rounded-2xl p-6 sm:p-7 border border-sandDark/70 hover:border-sage/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-milk text-sage flex items-center justify-center mb-4 border border-sandDark/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2 leading-snug">
+                            Адаптация при переезде, смене страны и переменах
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Эмиграция, потеря привычного круга общения, чувство одиночества в новой среде и поиск своего места в изменившейся реальности.
                         </p>
                     </div>
 
                     <!-- Карточка 6 -->
-                    <div class="bg-sand rounded-2xl p-6 border border-sandDark/60 hover:border-sage/40 transition-colors">
-                        <span class="text-xs font-medium text-sage bg-milk px-3 py-1 rounded-full border border-sandDark/60">06</span>
-                        <h3 class="font-serif text-xl font-medium text-graphite mt-4 mb-2">Групповая терапия</h3>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Опыт принятия и поддержки среди людей со схожими переживаниями, возможность увидеть себя глазами других в безопасной среде.
+                    <div class="bg-sand rounded-2xl p-6 sm:p-7 border border-sandDark/70 hover:border-sage/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-milk text-sage flex items-center justify-center mb-4 border border-sandDark/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite mb-2 leading-snug">
+                            Проживание кризисов и сложных выборов
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Расставание, смена профессии, возрастные и экзистенциальные кризисы, когда по-старому жить уже невозможно, а как по-новому — ещё не ясно.
                         </p>
                     </div>
                 </div>
 
-                <!-- Блок «С чем я не работаю» -->
-                <div class="mt-8 bg-milk rounded-2xl p-6 sm:p-7 border border-sandDark flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center shrink-0 text-muted">
+                <!-- Аккуратная сноска о границах компетенции -->
+                <div class="mt-8 bg-milk rounded-2xl p-5 sm:p-6 border border-sandDark flex items-start gap-4">
+                    <div class="w-9 h-9 rounded-full bg-sand flex items-center justify-center shrink-0 text-sage mt-0.5">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm sm:text-base font-semibold text-graphite">С чем я не работаю</h4>
-                        <p class="text-sm text-muted mt-1 leading-relaxed">
-                            Я не консультирую по вопросам химических и игровых зависимостей, не работаю с острыми психотическими и клиническими состояниями, требующими медикаментозного лечения без сопровождения врача-психиатра, а также не провожу семейные консультации для пар и работу с детьми до 18 лет.
-                        </p>
-                    </div>
+                    <p class="text-sm text-muted leading-relaxed">
+                        <span class="font-semibold text-graphite">Границы компетенции:</span> я не работаю с химическими и игровыми зависимостями, а также с острыми клиническими состояниями без параллельного сопровождения врача-психиатра. Работаю со взрослыми клиентами (18+).
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 4. ОБРАЗОВАНИЕ И КВАЛИФИКАЦИЯ ==================== -->
-        <section id="education" class="py-16 sm:py-24 bg-sand/60 border-y border-sandDark/50">
+        <!-- ==================== 4. ОБРАЗОВАНИЕ И КВАЛИФИКАЦИЯ (#education) ==================== -->
+        <section id="education" class="py-16 sm:py-24 bg-sand/70 border-y border-sandDark/60">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                     
-                    <!-- Левая колонка: заголовок и кнопки дипломов -->
+                    <!-- Левая колонка: описание и интерактивный блок «Дипломы и сертификаты» -->
                     <div class="lg:col-span-5 space-y-5">
                         <span class="text-xs uppercase tracking-widest font-semibold text-sage">Квалификация</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-graphite leading-snug">
-                            Образование и профессиональная опора
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-graphite leading-tight">
+                            Образование и квалификация
                         </h2>
                         <p class="text-base text-muted leading-relaxed">
-                            Для меня психология — это не набор советов, а профессия, требующая фундаментальной подготовки, непрерывного обучения и регулярной сверки с коллегами.
+                            Фундаментальная университетская подготовка в Украине и сертификация по европейским стандартам психотерапевтической практики.
                         </p>
-                        
-                        <!-- Кнопки просмотра документов -->
-                        <div class="pt-2 space-y-3">
-                            <p class="text-xs uppercase tracking-wider font-medium text-muted">Подтверждающие документы:</p>
-                            <div class="flex flex-wrap gap-2.5">
-                                <button type="button" onclick="openDiplomaModal('Диплом о высшем психологическом образовании', 'Бакалавриат по направлению «Психология» (квалификация: психолог). Год окончания: 2019.', 'https://placehold.co/800x560/FAF8F5/3D5A4C?text=%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC+%D0%BE+%D0%B2%D1%8B%D1%81%D1%88%D0%B5%D0%BC+%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8')" class="inline-flex items-center gap-2 px-4 py-2.5 bg-milk hover:bg-sageLight text-graphite hover:text-sage text-sm font-medium rounded-xl border border-sandDark transition-colors">
-                                    <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    Диплом о высшем образовании
+
+                        <!-- Интерактивный блок «Дипломы и сертификаты» -->
+                        <div class="pt-3 space-y-3">
+                            <p class="text-xs uppercase tracking-wider font-semibold text-graphite">Дипломы и сертификаты (нажмите для просмотра):</p>
+                            
+                            <div class="space-y-2.5">
+                                <!-- Карточка документа 1 -->
+                                <button type="button" onclick="openDiplomaModal('Диплом о высшем психологическом образовании', 'Киевский национальный университет имени Тараса Шевченко (КНУ) — Факультет психологии (Украина).', 'https://placehold.co/840x600/FAF8F5/2E4A3E?text=%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC+%D0%9A%D0%9D%D0%A3+%D0%B8%D0%BC.+%D0%A2%D0%B0%D1%80%D0%B0%D1%81%D0%B0+%D0%A8%D0%B5%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE')" class="w-full text-left flex items-center justify-between gap-3 px-4 py-3.5 bg-milk hover:bg-sageLight/70 rounded-2xl border border-sandDark transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-9 h-9 rounded-xl bg-sand group-hover:bg-milk text-sage flex items-center justify-center shrink-0 transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                        </span>
+                                        <span class="text-sm font-medium text-graphite group-hover:text-sage transition-colors">
+                                            Диплом о высшем психологическом образовании
+                                        </span>
+                                    </div>
+                                    <span class="text-xs text-muted group-hover:text-sage shrink-0">Смотреть →</span>
                                 </button>
-                                <button type="button" onclick="openDiplomaModal('Удостоверение о повышении квалификации: КПТ', 'Долгосрочная программа подготовки по когнитивно-поведенческой терапии (280 ак. часов).', 'https://placehold.co/800x560/FAF8F5/3D5A4C?text=%D0%A3%D0%B4%D0%BE%D1%81%D1%82%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D0%B5+%D0%9A%D0%9F%D0%A2')" class="inline-flex items-center gap-2 px-4 py-2.5 bg-milk hover:bg-sageLight text-graphite hover:text-sage text-sm font-medium rounded-xl border border-sandDark transition-colors">
-                                    <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    Сертификат КПТ-подхода
+
+                                <!-- Карточка документа 2 -->
+                                <button type="button" onclick="openDiplomaModal('Международный сертификат специализации (EAP)', 'Программа повышения квалификации и сертификации по стандартам Европейской ассоциации психотерапии (EAP, Вена / ЕС).', 'https://placehold.co/840x600/FAF8F5/2E4A3E?text=%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9+%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82+EAP')" class="w-full text-left flex items-center justify-between gap-3 px-4 py-3.5 bg-milk hover:bg-sageLight/70 rounded-2xl border border-sandDark transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-9 h-9 rounded-xl bg-sand group-hover:bg-milk text-sage flex items-center justify-center shrink-0 transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                                        </span>
+                                        <span class="text-sm font-medium text-graphite group-hover:text-sage transition-colors">
+                                            Международный сертификат специализации
+                                        </span>
+                                    </div>
+                                    <span class="text-xs text-muted group-hover:text-sage shrink-0">Смотреть →</span>
                                 </button>
-                                <button type="button" onclick="openDiplomaModal('Сертификат ведущего терапевтических групп', 'Программа обучения ведению динамических и тематических психологических групп (160 ак. часов).', 'https://placehold.co/800x560/FAF8F5/3D5A4C?text=%D0%A1%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%BE%D0%B2%D0%BE%D0%B9+%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D0%B8')" class="inline-flex items-center gap-2 px-4 py-2.5 bg-milk hover:bg-sageLight text-graphite hover:text-sage text-sm font-medium rounded-xl border border-sandDark transition-colors">
-                                    <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    Ведение терапевтических групп
+
+                                <!-- Карточка документа 3 -->
+                                <button type="button" onclick="openDiplomaModal('Сертификат ведущей терапевтических групп', 'Углублённая подготовка по ведению терапевтических и поддерживающих групп по европейским стандартам.', 'https://placehold.co/840x600/FAF8F5/2E4A3E?text=%D0%A1%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82+%D0%B2%D0%B5%D0%B4%D1%83%D1%89%D0%B5%D0%B9+%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B5%D0%B2%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85+%D0%B3%D1%80%D1%83%D0%BF%D0%BF')" class="w-full text-left flex items-center justify-between gap-3 px-4 py-3.5 bg-milk hover:bg-sageLight/70 rounded-2xl border border-sandDark transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-9 h-9 rounded-xl bg-sand group-hover:bg-milk text-sage flex items-center justify-center shrink-0 transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        </span>
+                                        <span class="text-sm font-medium text-graphite group-hover:text-sage transition-colors">
+                                            Сертификат ведущей терапевтических групп
+                                        </span>
+                                    </div>
+                                    <span class="text-xs text-muted group-hover:text-sage shrink-0">Смотреть →</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Правая колонка: структурированный список -->
+                    <!-- Правая колонка: список украинских и европейских университетов и программ -->
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/70">
+                        <!-- Пункт 1 -->
+                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/80">
                             <div class="flex items-start gap-4">
-                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-0.5">База</span>
+                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-1">Украина</span>
                                 <div>
-                                    <h3 class="font-serif text-lg font-medium text-graphite">Высшее психологическое образование</h3>
-                                    <p class="text-sm sm:text-base text-muted mt-1">
-                                        Диплом бакалавра по направлению «Психология» (Московский государственный психолого-педагогический университет, 2019).
+                                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-graphite leading-snug">
+                                        Киевский национальный университет имени Тараса Шевченко (КНУ)
+                                    </h3>
+                                    <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                                        Факультет психологии — высшее психологическое образование (Украина). Фундаментальная подготовка в области общей, клинической и возрастной психологии.
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/70">
+                        <!-- Пункт 2 -->
+                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/80">
                             <div class="flex items-start gap-4">
-                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-0.5">Метод</span>
+                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-1">Украина</span>
                                 <div>
-                                    <h3 class="font-serif text-lg font-medium text-graphite">Дополнительная профессиональная подготовка</h3>
-                                    <p class="text-sm sm:text-base text-muted mt-1">
-                                        Профессиональная переподготовка по когнитивно-поведенческой психотерапии (КПТ) и работе с тревожно-депрессивными состояниями.
+                                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-graphite leading-snug">
+                                        Национальный университет «Киево-Могилянская академия» (НаУКМА) и Украинский католический университет (УКУ)
+                                    </h3>
+                                    <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                                        Программа углублённой специализации по психологическому консультированию, работе с травмой и современной психотерапии (Украина).
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/70">
+                        <!-- Пункт 3 -->
+                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/80">
                             <div class="flex items-start gap-4">
-                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-0.5">Группы</span>
+                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-1">ЕС • Вена</span>
                                 <div>
-                                    <h3 class="font-serif text-lg font-medium text-graphite">Специализация по ведению терапевтических групп</h3>
-                                    <p class="text-sm sm:text-base text-muted mt-1">
-                                        Обучение групповой динамике, модерации групп поддержки и работе с межличностными процессами в онлайн-формате.
+                                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-graphite leading-snug">
+                                        Европейская ассоциация психотерапии (EAP, Вена / ЕС)
+                                    </h3>
+                                    <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                                        Международная программа повышения квалификации и сертификации по стандартам EAP — современная психотерапевтическая практика и ведение терапевтических групп.
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/70">
+                        <!-- Пункт 4 -->
+                        <div class="bg-milk rounded-2xl p-6 border border-sandDark/80">
                             <div class="flex items-start gap-4">
-                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-0.5">Практика</span>
+                                <span class="text-xs font-semibold text-sage bg-sageLight px-3 py-1 rounded-full shrink-0 mt-1">Практика</span>
                                 <div>
-                                    <h3 class="font-serif text-lg font-medium text-graphite">Регулярная личная терапия и супервизия</h3>
-                                    <p class="text-sm sm:text-base text-muted mt-1">
-                                        Более 180 часов личной терапии и еженедельные индивидуальные и групповые супервизии в профессиональном сообществе.
+                                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-graphite leading-snug">
+                                        Регулярная личная терапия и международная супервизия
+                                    </h3>
+                                    <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                                        Систематическая личная терапия и регулярная работа под супервизией аккредитованных европейских и украинских специалистов.
                                     </p>
                                 </div>
                             </div>
@@ -400,116 +518,124 @@
             </div>
         </section>
 
-        <!-- ==================== 5. ФОРМАТЫ И СТОИМОСТЬ ==================== -->
+        <!-- ==================== 5. ФОРМАТ И СТОИМОСТЬ (#pricing) ==================== -->
         <section id="pricing" class="py-16 sm:py-24">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-10 sm:mb-12">
                     <span class="text-xs uppercase tracking-widest font-semibold text-sage">Формат и стоимость</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-graphite mt-2">
-                        Прозрачные условия работы
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-graphite mt-2 leading-tight">
+                        Форматы работы и стоимость
                     </h2>
-                    <p class="text-base text-muted mt-3">
-                        Все встречи проходят онлайн в Zoom или Google Meet. Выберите формат, который подходит вам сейчас.
+                    <p class="text-base text-muted mt-3 leading-relaxed">
+                        Встречи проходят онлайн из любой точки мира. Выберите формат, который лучше всего отвечает вашим задачам сейчас.
                     </p>
                 </div>
 
-                <!-- 3 карточки тарифов -->
+                <!-- 3 карточки тарифов строго в ЕВРО (€) -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                     
-                    <!-- Тариф 1: Знакомство -->
-                    <div class="bg-sand rounded-3xl p-7 sm:p-8 border border-sandDark/70 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="text-xs font-medium text-muted bg-milk px-3 py-1 rounded-full border border-sandDark/60">25 минут • Онлайн</span>
-                            </div>
-                            <h3 class="font-serif text-2xl font-medium text-graphite">Первая встреча-знакомство</h3>
-                            <div class="mt-4 mb-5">
-                                <span class="font-serif text-3xl font-semibold text-sage">Бесплатно</span>
-                            </div>
-                            <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
-                                Короткая видеовстреча, чтобы познакомиться, сформулировать ваш запрос, обсудить ожидания и понять, комфортно ли нам работать вместе.
-                            </p>
-                            <ul class="space-y-2.5 text-sm text-graphite mb-8">
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Знакомство и прояснение запроса
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Ответы на вопросы о процессе
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Без обязательств продолжать
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="#contacts" class="w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-graphite bg-milk hover:bg-sandDark/60 border border-sandDark rounded-full transition-colors">
-                            Записаться на знакомство
-                        </a>
-                    </div>
-
-                    <!-- Тариф 2: Индивидуальная сессия (акцентная карточка) -->
-                    <div class="bg-milk rounded-3xl p-7 sm:p-8 border-2 border-sage shadow-md flex flex-col justify-between relative">
+                    <!-- Формат 1: Индивидуальная консультация (акцентная) -->
+                    <div class="bg-milk rounded-3xl p-7 sm:p-8 border-2 border-sage shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-4">
                                 <span class="text-xs font-medium text-sage bg-sageLight px-3 py-1 rounded-full">50 минут • Онлайн</span>
-                                <span class="text-xs font-medium text-white bg-sage px-3 py-1 rounded-full">Основной формат</span>
+                                <span class="text-xs font-medium text-white bg-sage px-3 py-1 rounded-full">Базовый формат</span>
                             </div>
-                            <h3 class="font-serif text-2xl font-medium text-graphite">Индивидуальная сессия</h3>
+                            <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-graphite leading-snug">
+                                Индивидуальная консультация
+                            </h3>
                             <div class="mt-4 mb-5 flex items-baseline gap-2">
-                                <span class="font-serif text-3xl font-semibold text-graphite">4 500 ₽</span>
-                                <span class="text-sm text-muted">/ встреча</span>
+                                <span class="font-serif text-4xl font-bold text-graphite">60 €</span>
+                                <span class="text-sm text-muted">/ 50 минут</span>
                             </div>
-                            <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
-                                Глубокая индивидуальная работа в вашем темпе. Подходит как для решения конкретной ситуации, так и для длительной поддерживающей терапии.
+                            <p class="text-sm text-muted leading-relaxed mb-6">
+                                Знакомство с запросом, бережная диагностика и регулярная терапевтическая работа в удобном для вас мессенджере или видеосервисе.
                             </p>
                             <ul class="space-y-2.5 text-sm text-graphite mb-8">
                                 <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Регулярность обычно 1 раз в неделю
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Zoom / Google Meet / Telegram
                                 </li>
                                 <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Закреплённое за вами время в расписании
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Фиксированное время в расписании
                                 </li>
                                 <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Оплата в рублях или зарубежной картой
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Разовая встреча или регулярная терапия
                                 </li>
                             </ul>
                         </div>
                         <a href="#contacts" class="w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-colors shadow-sm">
-                            Выбрать время сессии
+                            Записаться на консультацию
                         </a>
                     </div>
 
-                    <!-- Тариф 3: Терапевтическая группа -->
-                    <div class="bg-sand rounded-3xl p-7 sm:p-8 border border-sandDark/70 flex flex-col justify-between">
+                    <!-- Формат 2: Пакет из 4 индивидуальных встреч -->
+                    <div class="bg-sand rounded-3xl p-7 sm:p-8 border border-sandDark/80 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="text-xs font-medium text-muted bg-milk px-3 py-1 rounded-full border border-sandDark/60">90 минут • Онлайн</span>
+                                <span class="text-xs font-medium text-muted bg-milk px-3 py-1 rounded-full border border-sandDark/60">4 × 50 минут • Онлайн</span>
+                                <span class="text-xs font-medium text-sage bg-sageLight px-3 py-1 rounded-full">55 € / сессия</span>
                             </div>
-                            <h3 class="font-serif text-2xl font-medium text-graphite">Терапевтическая группа</h3>
+                            <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-graphite leading-snug">
+                                Пакет из 4 индивидуальных встреч
+                            </h3>
                             <div class="mt-4 mb-5 flex items-baseline gap-2">
-                                <span class="font-serif text-3xl font-semibold text-graphite">2 500 ₽</span>
-                                <span class="text-sm text-muted">/ встреча</span>
+                                <span class="font-serif text-4xl font-bold text-graphite">220 €</span>
+                                <span class="text-sm text-muted">/ пакет</span>
                             </div>
-                            <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
-                                Закрытая группа до 8 участников. Бережное пространство для тех, кто хочет научиться лучше понимать себя и строить доверительные отношения.
+                            <p class="text-sm text-muted leading-relaxed mb-6">
+                                Подходит для системной и глубокой работы над запросом. Срок действия пакета — 5 недель с момента первой встречи.
                             </p>
                             <ul class="space-y-2.5 text-sm text-graphite mb-8">
                                 <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Встречи раз в неделю в вечернее время
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Экономия 20 € по сравнению с разовыми
                                 </li>
                                 <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Предварительное мини-интервью
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Приоритетный выбор удобных слотов
                                 </li>
                                 <li class="flex items-center gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                                    Строгие правила безопасности группы
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Срок использования — 5 недель
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#contacts" class="w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-graphite bg-milk hover:bg-sandDark/60 border border-sandDark rounded-full transition-colors">
+                            Выбрать пакет встреч
+                        </a>
+                    </div>
+
+                    <!-- Формат 3: Терапевтическая группа -->
+                    <div class="bg-sand rounded-3xl p-7 sm:p-8 border border-sandDark/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-xs font-medium text-muted bg-milk px-3 py-1 rounded-full border border-sandDark/60">90–120 минут • Онлайн</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-graphite leading-snug">
+                                Терапевтическая группа
+                            </h3>
+                            <div class="mt-4 mb-5 flex items-baseline gap-2">
+                                <span class="font-serif text-4xl font-bold text-graphite">35 €</span>
+                                <span class="text-sm text-muted">/ встреча</span>
+                            </div>
+                            <p class="text-sm text-muted leading-relaxed mb-6">
+                                Пространство поддержки, живого отклика и исследования отношений в тёплом кругу людей со схожими переживаниями.
+                            </p>
+                            <ul class="space-y-2.5 text-sm text-graphite mb-8">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Закрытая группа до 8 участников
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Регулярные встречи 1 раз в неделю
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                                    Предварительное знакомство с ведущей
                                 </li>
                             </ul>
                         </div>
@@ -520,20 +646,20 @@
 
                 </div>
 
-                <!-- Заметка о правилах переноса сессий -->
-                <div class="mt-8 bg-sand/70 rounded-2xl p-5 sm:p-6 border border-sandDark/70 text-sm text-muted leading-relaxed">
-                    <span class="font-medium text-graphite">Правила переноса и отмены:</span> вы можете бесплатно перенести или отменить индивидуальную встречу, предупредив меня не позднее чем за 24 часа до начала. При отмене менее чем за 24 часа сессия оплачивается полностью — это помогает сохранять устойчивость расписания и взаимное уважение ко времени.
+                <!-- Примечание под карточками -->
+                <div class="mt-8 bg-sand/80 rounded-2xl p-5 sm:p-6 border border-sandDark/80 text-sm text-muted leading-relaxed text-center sm:text-left">
+                    Перенос или отмена встречи без оплаты возможны не позднее чем за 24 часа до начала сессии.
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 6. ЧАСТЫЕ ВОПРОСЫ (FAQ) ==================== -->
-        <section id="faq" class="py-16 sm:py-24 bg-sand/60 border-y border-sandDark/50">
+        <!-- ==================== 6. ЧАСТЫЕ ВОПРОСЫ (#faq) ==================== -->
+        <section id="faq" class="py-16 sm:py-24 bg-sand/70 border-y border-sandDark/60">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-10 sm:mb-12">
                     <span class="text-xs uppercase tracking-widest font-semibold text-sage">Частые вопросы</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-graphite mt-2">
-                        Что важно знать перед началом
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-graphite mt-2 leading-tight">
+                        Ответы на важные вопросы
                     </h2>
                 </div>
 
@@ -542,53 +668,53 @@
                     
                     <!-- Вопрос 1 -->
                     <div class="bg-milk rounded-2xl border border-sandDark/80 overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/30 transition-colors" aria-expanded="true">
-                            <span class="font-serif text-lg font-medium text-graphite">Как проходит первая встреча-знакомство?</span>
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/40 transition-colors" aria-expanded="true">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-graphite">Как проходит первая встреча?</span>
                             <svg class="faq-icon w-5 h-5 text-sage shrink-0 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
                         <div class="faq-content px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
-                            Мы созваниваемся по видеосвязи на 25 минут. Вам не нужно готовить связный рассказ о всей жизни: я задам несколько мягких вопросов о том, что сейчас беспокоит и какого результата хотелось бы. Вы сможете задать любые вопросы о моём образовании и методах работы, после чего спокойно решить, хотите ли продолжать.
+                            Первая сессия длится 50 минут и посвящена знакомству, прояснению вашего запроса и созданию безопасного контакта. Вам не нужно заранее готовить стройный доклад: мы мягко обсудим, что беспокоит вас сейчас, чего бы хотелось достичь в терапии и как вам комфортнее двигаться дальше.
                         </div>
                     </div>
 
                     <!-- Вопрос 2 -->
                     <div class="bg-milk rounded-2xl border border-sandDark/80 overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/30 transition-colors" aria-expanded="false">
-                            <span class="font-serif text-lg font-medium text-graphite">Сколько нужно сессий, чтобы почувствовать результат?</span>
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/40 transition-colors" aria-expanded="false">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-graphite">Сколько сессий мне потребуется?</span>
                             <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
                         <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
-                            Облегчение и ясность часто появляются уже после 1–3 встреч, когда удаётся выговориться и разложить хаос мыслей по полочкам. Для решения локального запроса (например, принять сложное решение или справиться с острым стрессом) обычно достаточно 5–10 сессий. Если речь идёт о глубоких сценариях в отношениях и самооценке, работа может занимать от нескольких месяцев.
+                            Это зависит от глубины вашего запроса. Чтобы снизить острую тревогу, разобраться в конкретной ситуации или принять сложное решение, обычно достаточно 4–8 встреч. Если цель — изменить устойчивые жизненные сценарии, укрепить самооценку и выстроить новые опоры в отношениях, работа может занять от нескольких месяцев. Вы всегда сами регулируете длительность терапии.
                         </div>
                     </div>
 
                     <!-- Вопрос 3 -->
                     <div class="bg-milk rounded-2xl border border-sandDark/80 overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/30 transition-colors" aria-expanded="false">
-                            <span class="font-serif text-lg font-medium text-graphite">Как подготовиться к онлайн-сессии?</span>
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/40 transition-colors" aria-expanded="false">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-graphite">На каких платформах проходят онлайн-встречи и как происходит оплата в евро?</span>
                             <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
                         <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
-                            Достаточно обеспечить себе тихое место, где вас никто не побеспокоит в течение 50 минут, стабильный интернет и наушники. Поставьте рядом стакан воды или чашку чая и салфетки. Специально готовить конспект не нужно — мы начнём с того состояния, в котором вы придёте на встречу.
+                            Сессии проходят по видеосвязи в Zoom, Google Meet или Telegram — на выбор, где вам удобнее. Оплата принимается в евро (€) банковским переводом SEPA, на европейскую или украинскую карту (по актуальному курсу), а также через международные платёжные сервисы. Реквизиты я отправляю лично при подтверждении времени встречи.
                         </div>
                     </div>
 
                     <!-- Вопрос 4 -->
                     <div class="bg-milk rounded-2xl border border-sandDark/80 overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/30 transition-colors" aria-expanded="false">
-                            <span class="font-serif text-lg font-medium text-graphite">Как проходит запись и оплата?</span>
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sand/40 transition-colors" aria-expanded="false">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-graphite">Гарантируется ли полная конфиденциальность?</span>
                             <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
                         <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
-                            Вы пишете мне в Telegram или WhatsApp, мы подбираем удобный день и время. Первая встреча-знакомство проводится бесплатно. Последующие сессии бронируются по предоплате за 24 часа до встречи (переводом на карту РФ или зарубежную карту, после оплаты я отправляю официальный чек самозанятого).
+                            Да, безусловно. Конфиденциальность — базовое правило этического кодекса психолога. Я не записываю сессии, не передаю информацию третьим лицам и при обращении за супервизией обсуждаю только суть терапевтического процесса без каких-либо персональных данных или имён.
                         </div>
                     </div>
 
@@ -596,81 +722,74 @@
             </div>
         </section>
 
-        <!-- ==================== 7. КОНТАКТЫ ==================== -->
+        <!-- ==================== 7. КОНТАКТЫ И ЗАПИСЬ (#contacts) ==================== -->
         <section id="contacts" class="py-16 sm:py-24">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="bg-sand rounded-3xl p-8 sm:p-12 lg:p-14 border border-sandDark text-center space-y-6 shadow-sm">
-                    <span class="inline-block text-xs uppercase tracking-widest font-semibold text-sage bg-milk px-4 py-1.5 rounded-full border border-sandDark/60">
-                        Запись на консультацию
+                    <span class="inline-block text-xs uppercase tracking-widest font-semibold text-sage bg-milk px-4 py-1.5 rounded-full border border-sandDark/70">
+                        Контакты и запись
                     </span>
                     
-                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-graphite max-w-xl mx-auto leading-snug">
-                        Первый шаг часто самый волнительный — напишите мне в удобном мессенджере
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-graphite max-w-xl mx-auto leading-tight">
+                        Напишите мне, чтобы согласовать время первой встречи
                     </h2>
                     
                     <p class="text-base text-muted max-w-lg mx-auto leading-relaxed">
-                        Можно просто написать: «Здравствуйте, Мария, хочу записаться на встречу-знакомство». Я отвечу в течение дня и предложу свободные окошки.
+                        Выберите удобный мессенджер или соцсеть — расскажите в двух словах, какой формат вам интересен (индивидуальная консультация или группа), и я предложу свободные окошки.
                     </p>
 
-                    <!-- Основные кнопки мессенджеров -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-                        <a href="https://t.me/maria_psy_example" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-all shadow-sm">
+                    <!-- Две крупные кнопки с SVG-иконками: Telegram и Instagram -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                        <a href="https://t.me/maria_sopilniak" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-medium text-white bg-sage hover:bg-sageHover rounded-full transition-all shadow-sm hover:shadow-md">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
                             </svg>
                             Написать в Telegram
                         </a>
                         
-                        <a href="https://wa.me/79000000000" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-medium text-graphite bg-milk hover:bg-sandDark/60 border border-sandDark rounded-full transition-colors">
+                        <a href="https://instagram.com/maria_sopilniak" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-medium text-graphite bg-milk hover:bg-sandDark/60 border border-sandDark rounded-full transition-colors">
                             <svg class="w-5 h-5 text-sage" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                             </svg>
-                            Написать в WhatsApp
+                            Перейти в Instagram
                         </a>
                     </div>
 
-                    <!-- Дополнительные действия: копирование ника и Telegram-канал -->
-                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 text-sm">
-                        <button type="button" id="copy-tg-btn" data-username="@maria_psy_example" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-milk/80 hover:bg-milk text-muted hover:text-graphite border border-sandDark/70 transition-colors">
+                    <!-- Кнопка «Скопировать ник @maria_sopilniak» -->
+                    <div class="pt-3 flex justify-center">
+                        <button type="button" id="copy-tg-btn" data-username="@maria_sopilniak" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-milk/90 hover:bg-milk text-sm text-muted hover:text-graphite border border-sandDark/80 transition-colors">
                             <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                             </svg>
-                            <span>Скопировать ник в Telegram (<strong class="font-medium text-graphite">@maria_psy_example</strong>)</span>
+                            <span>Скопировать ник <strong class="font-medium text-graphite">@maria_sopilniak</strong></span>
                         </button>
-
-                        <a href="https://t.me/maria_psy_channel_example" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sage hover:text-sageHover font-medium underline underline-offset-4 py-2">
-                            Читать мой Telegram-канал
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                            </svg>
-                        </a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ==================== ФУТЕР ==================== -->
-    <footer class="bg-milk border-t border-sandDark/70 py-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
-            <div>
-                <span class="font-serif text-base text-graphite font-medium">Мария Соколова</span>
-                <span class="mx-2">•</span>
-                <span>Психолог-консультант</span>
-            </div>
-            <div class="text-center sm:text-right space-y-1">
-                <p>Не является медицинской услугой • 18+</p>
-                <p>© <span id="current-year">2026</span> Все права защищены</p>
+    <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+    <footer class="bg-milk border-t border-sandDark/80 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+            <p>© 2026 Мария Сопильняк • Психолог онлайн</p>
+            <div class="flex items-center gap-6">
+                <a href="https://t.me/maria_sopilniak" target="_blank" rel="noopener noreferrer" class="hover:text-sage transition-colors font-medium">
+                    Telegram
+                </a>
+                <a href="https://instagram.com/maria_sopilniak" target="_blank" rel="noopener noreferrer" class="hover:text-sage transition-colors font-medium">
+                    Instagram
+                </a>
             </div>
         </div>
     </footer>
 
     <!-- ==================== МОДАЛЬНОЕ ОКНО ДЛЯ ДИПЛОМОВ ==================== -->
     <div id="diploma-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-graphite/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="bg-milk rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-sandDark shadow-2xl relative animate-fadeIn">
+        <div class="bg-milk rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-sandDark shadow-2xl relative">
             <div class="flex items-start justify-between gap-4 mb-4">
                 <div>
-                    <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-medium text-graphite">Название документа</h3>
+                    <h3 id="modal-title" class="font-serif text-2xl font-semibold text-graphite">Название документа</h3>
                     <p id="modal-desc" class="text-sm text-muted mt-1">Описание документа</p>
                 </div>
                 <button type="button" onclick="closeDiplomaModal()" aria-label="Закрыть окно" class="p-2.5 rounded-xl bg-sand hover:bg-sandDark text-graphite transition-colors shrink-0">
@@ -681,29 +800,23 @@
             </div>
             
             <div class="rounded-2xl overflow-hidden border border-sandDark bg-sand">
-                <img id="modal-img" src="" alt="Скан диплома" class="w-full h-auto max-h-[60vh] object-contain mx-auto">
+                <img id="modal-img" src="" alt="Предпросмотр документа" class="w-full h-auto max-h-[60vh] object-contain mx-auto">
             </div>
         </div>
     </div>
 
-    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
-    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-full bg-graphite text-milk text-sm font-medium shadow-xl">
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ «Скопировано!» ==================== -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-full bg-graphite text-milk text-sm font-medium shadow-xl">
         <svg class="w-4 h-4 text-sageLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
         </svg>
-        <span id="toast-message">Ник скопирован в буфер обмена</span>
+        <span id="toast-message">Скопировано!</span>
     </div>
 
     <!-- ==================== СКРИПТЫ ИНТЕРАКТИВНОСТИ ==================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Актуальный год в футере
-            const yearEl = document.getElementById('current-year');
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
-
-            // 1. Мобильное меню
+            // 1. Мобильное меню-бургер
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const iconOpen = document.getElementById('menu-icon-open');
@@ -739,7 +852,6 @@
                     const icon = button.querySelector('.faq-icon');
                     const isExpanded = button.getAttribute('aria-expanded') === 'true';
 
-                    // Закрываем остальные пункты для аккуратности
                     faqToggles.forEach(otherBtn => {
                         if (otherBtn !== button) {
                             otherBtn.setAttribute('aria-expanded', 'false');
@@ -748,14 +860,13 @@
                         }
                     });
 
-                    // Переключаем текущий пункт
                     button.setAttribute('aria-expanded', String(!isExpanded));
                     content.classList.toggle('hidden');
                     icon.classList.toggle('rotate-180');
                 });
             });
 
-            // 3. Копирование ника в Telegram с уведомлением
+            // 3. Копирование ника @maria_sopilniak с уведомлением «Скопировано!»
             const copyBtn = document.getElementById('copy-tg-btn');
             const toast = document.getElementById('toast-notification');
             const toastMsg = document.getElementById('toast-message');
@@ -769,14 +880,12 @@
                 toastTimeout = setTimeout(() => {
                     toast.classList.add('hidden');
                     toast.classList.remove('flex');
-                }, 3000);
+                }, 2500);
             }
 
             if (copyBtn) {
                 copyBtn.addEventListener('click', () => {
-                    const username = copyBtn.getAttribute('data-username') || '@maria_psy_example';
-                    
-                    // Надёжное копирование через временный textarea (работает везде, включая iframe)
+                    const username = copyBtn.getAttribute('data-username') || '@maria_sopilniak';
                     const tempInput = document.createElement('textarea');
                     tempInput.value = username;
                     tempInput.style.position = 'fixed';
@@ -785,15 +894,15 @@
                     tempInput.select();
                     try {
                         document.execCommand('copy');
-                        showToast(`Ник ${username} скопирован`);
+                        showToast('Скопировано!');
                     } catch (err) {
-                        showToast(`Ник для поиска: ${username}`);
+                        showToast(username);
                     }
                     document.body.removeChild(tempInput);
                 });
             }
 
-            // Закрытие модального окна дипломов по клику на фон или Escape
+            // Закрытие модального окна дипломов по клику вне окна или клавише Escape
             const diplomaModal = document.getElementById('diploma-modal');
             if (diplomaModal) {
                 diplomaModal.addEventListener('click', (e) => {
@@ -810,16 +919,11 @@
             });
         });
 
-        // Функции открытия и закрытия модального окна дипломов
         function openDiplomaModal(title, description, imageUrl) {
             const modal = document.getElementById('diploma-modal');
-            const titleEl = document.getElementById('modal-title');
-            const descEl = document.getElementById('modal-desc');
-            const imgEl = document.getElementById('modal-img');
-
-            titleEl.textContent = title;
-            descEl.textContent = description;
-            imgEl.src = imageUrl;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = description;
+            document.getElementById('modal-img').src = imageUrl;
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
